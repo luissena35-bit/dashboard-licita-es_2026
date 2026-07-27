@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Licitações 2026 | TJCE</title>
+<style>
+  :root{
+    --navy: #1F3864;
+    --navy-dark: #16294A;
+    --navy-light: #364C74;
+    --gold: #C89520;
+    --gold-light: #E0B84A;
+    --bg: #F2F4F7;
+    --card: #FFFFFF;
+    --ink: #1B2430;
+    --muted: #64748B;
+    --border: #E2E7EF;
+    --green: #1E8E5A;
+    --green-bg: #E4F5EC;
+    --amber: #B7791F;
+    --amber-bg: #FBF0DC;
+    --red: #C0392B;
+    --red-bg: #FBE7E4;
+    --blue: #2C5AA0;
+    --blue-bg: #E8EFFA;
+    --purple: #6A4C93;
+    --purple-bg: #EFE9F6;
+    --gray: #6B7280;
+    --gray-bg: #EEF0F3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  header.top{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-bottom:4px solid var(--gold);
+    color:#fff;
+  }
+  .top-inner{
+    max-width:1280px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:18px;}
+  .brand img{height:56px;display:block;background:#fff;border-radius:6px;padding:4px;}
+  .brand-text h1{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:.2px;}
+  .brand-text p{margin:4px 0 0;font-size:.85rem;color:#C9D3E4;font-weight:400;}
+  .update-badge{
+    background:var(--navy-light);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;
+    padding:9px 16px;
+    text-align:center;
+    min-width:140px;
+  }
+  .update-badge .lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:#B9C4DA;}
+  .update-badge .val{font-size:1.05rem;font-weight:700;margin-top:2px;}
+
+  main{max-width:1280px;margin:0 auto;padding:26px 28px 60px;}
+
+  .note-banner{
+    background:var(--amber-bg);
+    border:1px solid #F0D8A8;
+    border-left:4px solid var(--gold);
+    border-radius:8px;
+    padding:12px 18px;
+    font-size:.85rem;
+    color:#5C4419;
+    margin-bottom:22px;
+    line-height:1.5;
+  }
+  .note-banner b{color:#3D2F0E;}
+
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .kpi{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 20px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .kpi .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;}
+  .kpi .value{font-size:1.55rem;font-weight:800;color:var(--navy);margin-top:6px;}
+  .kpi .sub{font-size:.78rem;color:var(--muted);margin-top:4px;}
+  .kpi.accent{border-top:3px solid var(--gold);}
+
+  .grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:24px;}
+  .panel{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 22px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .panel h2{margin:0 0 4px;font-size:1rem;color:var(--navy);font-weight:700;}
+  .panel .desc{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:.78rem;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+  .controls{
+    display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;align-items:center;
+  }
+  .controls input[type=text]{
+    flex:1;min-width:220px;
+    padding:10px 14px;border:1px solid var(--border);border-radius:8px;
+    font-size:.9rem;
+  }
+  .controls select{
+    padding:10px 12px;border:1px solid var(--border);border-radius:8px;
+    font-size:.85rem;background:#fff;color:var(--ink);
+  }
+  table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  thead th{
+    text-align:left;padding:10px 12px;background:#F8F9FB;
+    border-bottom:2px solid var(--border);color:var(--navy);
+    font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;
+    position:sticky;top:0;
+  }
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tbody tr:hover{background:#FAFBFD;}
+  .num-cell{font-weight:700;color:var(--navy);white-space:nowrap;}
+  .esp-tag{
+    display:inline-block;margin-left:6px;font-size:.62rem;font-weight:700;
+    background:var(--gold-light);color:#5C4419;padding:1px 6px;border-radius:4px;
+    vertical-align:middle;
+  }
+  .desc-cell{max-width:420px;color:#374151;line-height:1.4;}
+  .money-cell{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .pill{
+    display:inline-block;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;
+    white-space:nowrap;
+  }
+  .table-wrap{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:8px;}
+  .table-scroll{overflow-x:auto;}
+
+  footer{
+    text-align:center;padding:24px;color:var(--muted);font-size:.78rem;
+  }
+  .count-badge{font-size:.78rem;color:var(--muted);margin-left:auto;}
+
+  @media (max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .grid-2{grid-template-columns:1fr;}
+    .brand-text h1{font-size:1.1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="TJCE">
+      <div class="brand-text">
+        <h1>Dashboard de Acompanhamento de Licitações</h1>
+        <p>Exercício 2026 &nbsp;|&nbsp; SEGOV / Escritório Corporativo de Projetos</p>
+      </div>
+    </div>
+    <div class="update-badge">
+      <div class="lbl">Atualização</div>
+      <div class="val">27/07/2026</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="note-banner">
+    <b>Critério de inclusão:</b> licitações abertas em 2026, acrescidas de 7 processos iniciados em 2025 (22, 23, 24, 25, 29, 31 e 32/2025) cuja tramitação se encerrou em 2026. Esses processos estão sinalizados na tabela com a marca <span class="esp-tag">2025→26</span>.
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h2>Distribuição por Situação</h2>
+      <div class="desc">Quantidade de processos por status atual</div>
+      <div id="statusChart"></div>
+      <div class="legend" id="statusLegend"></div>
+    </div>
+    <div class="panel">
+      <h2>Distribuição por Modalidade</h2>
+      <div class="desc">Quantidade de processos por modalidade licitatória</div>
+      <div id="modalChart"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:24px;">
+    <h2>Distribuição por Pregoeiro(a)</h2>
+    <div class="desc">Quantidade de pregões eletrônicos conduzidos por cada pregoeiro(a) (inclui os 7 processos 2025→26)</div>
+    <div id="pregoeiroChart"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Financeiro — Estimado x Homologado por Processo</h2>
+    <div class="desc">Comparativo entre valor estimado e valor efetivamente arrematado/contratado (top 12 por valor estimado)</div>
+    <div id="barChart" class="table-scroll"></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px;">
+    <h2>Processos Licitatórios</h2>
+    <div class="desc">Relação completa dos processos considerados neste dashboard</div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Buscar por número, objeto ou modalidade...">
+      <select id="statusFilter">
+        <option value="">Todas as situações</option>
+      </select>
+      <select id="modalFilter">
+        <option value="">Todas as modalidades</option>
+      </select>
+      <select id="pregoeiroFilter">
+        <option value="">Todos os pregoeiros</option>
+      </select>
+      <span class="count-badge" id="countBadge"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Modalidade</th>
+            <th>Pregoeiro(a)</th>
+            <th>Objeto</th>
+            <th>Situação</th>
+            <th style="text-align:right;">Vlr. Estimado</th>
+            <th style="text-align:right;">Vlr. Contratado</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Tribunal de Justiça do Estado do Ceará &middot; Secretaria de Governança Institucional (SEGOV) &middot; Escritório Corporativo de Projetos (ECP)
+</footer>
+
+<script>
+const DATA = [{"num": "22/2025", "modalidade": "Pregão Eletrônico", "desc": "Registro de Preços para eventual fornecimento de subscrição de licenças de acesso à plataforma de treinamento online, especializada em oferta de conteúdos de capacitação e conscientização em segurança da informação, com simulação de ataques de engenharia social na modalidade Software como Serviço (“Software as a Service – SaaS”), a fim de atender as necessidades do Poder Judiciário do Estado do Ceará.", "status": "HOMOLOGADA", "vEst": 1718171.35, "vArr": 1119600.0, "vCont": 1119600.0, "esp": true, "pregoeiro": "Pregoeiro César"}, {"num": "23/2025", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de MATERIAIS E UTENSÍLIOS DE LIMPEZA E HIGIENIZAÇÃO, incluindo itens de descarte e de proteção individual, tais como LIXEIRAS, COLETORES DE PILHAS E BATERIAS, LUVAS E MÁSCARAS, destinados a atender às necessidades do Poder Judiciário do Estado do Ceará.", "status": "HOMOLOGADA", "vEst": 1646892.37, "vArr": 1015661.83, "vCont": 1015661.83, "esp": true, "pregoeiro": "Pregoeira Valéria"}, {"num": "24/2025", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de COPOS DESCARTÁVEIS, a fim de atender as necessidades das unidades administrativas e judiciárias da capital e do interior do Estado do Ceará.", "status": "HOMOLOGADA", "vEst": 192702.3, "vArr": 115030.92, "vCont": 115030.92, "esp": true, "pregoeiro": "Pregoeiro César"}, {"num": "25/2025", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa certificada pela Microsoft como Government Partner (GP) para fornecimento de créditos Microsoft Azure para ter acesso aos serviços das plataformas Microsoft Azure e Microsoft Fabric F64, com pagamento sendo realizado conforme o modelo 'pay-as-you-go' (de acordo como uso efetivo dos serviços) e modelo pre-payment, com validade de 36 (trinta e seis) meses a partir da contratação, para atender às necessidades do Tribunal de Justiça do Estado do Ceará (TJCE), conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 9468273.36, "vArr": 8932396.2, "vCont": 8932396.2, "esp": true, "pregoeiro": "Pregoeira Valéria"}, {"num": "29/2025", "modalidade": "Pregão Eletrônico", "desc": "Contratação de Pessoa Jurídica para a Prestação de Serviços Contínuos de Limpeza, Conservação e Jardinagem, com Regime de Dedicação Exclusiva de Mão de Obra (DEMO), incluindo o Fornecimento de Materiais, Insumos, Utensílios e Equipamentos necessários à perfeita execução das atividades, a serem executadas nas dependências dos imóveis utilizados pelo Tribunal de Justiça do Estado do Ceará (TJCE), na Capital e no Interior do Estado, no período de 12 (doze) meses.", "status": "HOMOLOGADA", "vEst": 54110385.24, "vArr": 48574047.6, "vCont": 48574047.6, "esp": true, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "31/2025", "modalidade": "Pregão Eletrônico", "desc": "Contratação de Pessoa Jurídica para a Prestação de Serviços Contínuos nas áreas de copeiragem, cozinheiro(a), garçonaria e encarregado de função, com Regime de Dedicação Exclusiva de Mão de Obra (DEMO), no período de 12 (doze) meses.", "status": "HOMOLOGADA", "vEst": 7632126.6, "vArr": 6370505.28, "vCont": 6370505.28, "esp": true, "pregoeiro": "Pregoeira Dina"}, {"num": "32/2025", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de GÊNEROS ALIMENTÍCIOS PERECÍVEIS e NÃO PERECÍVEIS, a fim de atender as necessidades do Poder Judiciário Cearense.", "status": "HOMOLOGADA", "vEst": 554863.86, "vArr": 513513.06, "vCont": 513513.06, "esp": true, "pregoeiro": "Pregoeira Valéria"}, {"num": "01/2026", "modalidade": "Concorrência Eletrônica", "desc": "Contratação de empresa especializada em engenharia para execução de obra para REFORMA E AMPLIAÇÃO DO FÓRUM DA COMARCA DE JAGUARUANA, em regime de empreitada por preço unitário, conforme especificações, quantitativos e exigências estabelecidas no edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 1896500.87, "vArr": 1657541.76, "vCont": 1657541.76, "esp": false, "pregoeiro": ""}, {"num": "01/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de UTENSÍLIOS DE COPA E COZINHA, a fim de atender as necessidades do Poder Judiciário Cearense, conforme especificações, quantitativos e exigências estabelecidas no edital e seus anexos.", "status": "FRACASSADA", "vEst": 709330.34, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "02/2026", "modalidade": "Concorrência Eletrônica", "desc": "Contratação de empresa especializada em engenharia para a execução da REFORMA DA COBERTA DO FÓRUM DA COMARCA DE SOBRAL, abrangendo a substituição e/ou recuperação de elementos construtivos existentes, a recomposição da impermeabilização, a adequação do sistema de drenagem pluvial e demais serviços correlatos necessários à restauração da estanqueidade, durabilidade e funcionalidade da edificação, em regime de empreitada por preço unitário, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 1671009.54, "vArr": 1663999.88, "vCont": 1663999.88, "esp": false, "pregoeiro": ""}, {"num": "02/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de BECAS, para membros da sessão do Júri, a fim de atender as necessidades do Poder Judiciário Cearense, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 658624.08, "vArr": 498712.0, "vCont": 498712.0, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "03/2026", "modalidade": "Concorrência Eletrônica", "desc": "Contratação de empresa especializada em engenharia para execução de obra de REFORMA E ADEQUAÇÃO DA EDIFICAÇÃO EXISTENTE, ABRANGENDO OS SALÕES DO JÚRI, O SISTEMA DE ACESSIBILIDADE VERTICAL, O AUDITÓRIO E O AMBIENTE DESTINADO AO RESTAURANTE SESC, em regime de empreitada por preço unitário, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "AGUARDANDO ABERTURA", "vEst": 12522585.87, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": ""}, {"num": "03/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa para prestação de serviços técnicos especializados na área de tecnologia da informação para organização, desenvolvimento, implantação e execução continuada de tarefas de suporte, rotina e demanda, compreendendo atividades de suporte técnico remoto e/ou presencial de 1º, 2º e 3º níveis, a usuários de soluções de tecnologia da informação do TJCE, abrangendo a execução de rotinas periódicas, orientação e esclarecimento de dúvidas e recebimento, registro, análise, diagnóstico e atendimento de solicitações de usuários, sustentação à infraestrutura tecnológica e gerenciamento de processos de TI, realizados sob o regime de prestação de serviços baseados em metas de Níveis Mínimos de Serviço, sem exigência de dedicação exclusiva, com validade de 36 (trinta e seis) meses a partir da contratação, para atender às necessidades do Tribunal de Justiça do Estado do Ceará (TJCE), conforme especificações, quantitativos e exigências estabelecidas no edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 172508314.6, "vArr": 95236711.56, "vCont": 95236711.56, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "04/2026", "modalidade": "Concorrência Eletrônica", "desc": "Contratação de empresa especializada em engenharia para a execução de obra de REFORMA COM AMPLIAÇÃO PONTUAL DA EDIFICAÇÃO DA ESCOLA SUPERIOR DA MAGISTRATURA DO ESTADO DO CEARÁ – ESMEC, BEM COMO DE REQUALIFICAÇÃO URBANÍSTICA DA PRAÇA DA JUSTIÇA, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "EM ANÁLISE DE DOCUMENTAÇÃO", "vEst": 5536556.38, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": ""}, {"num": "04/2026", "modalidade": "Cotação Eletrônica", "desc": "Aquisição de NOTEBOOK, SMARTPHONE e TABLET, com vistas a atender à Coordenadoria de Cultura e Engajamento do Poder Judiciário do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste Termo de Participação e seus anexos.", "status": "FRACASSADA", "vEst": 6704.44, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": ""}, {"num": "04/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa para aquisição de licenças perpétuas de softwares, da fabricante ManageEngine –Zoho Corporation, para o provimento de ferramentas de auditoria, gestão e extração de relatórios dos seguintes ambientes e sistemas: Controlador de domínio (On-premise) do TJCE – Microsoft Active Directory, Auditoria, gestão e extração de relatórios dos usuários hospedados no controlador de domínio (On-premise) – Microsoft Active Directory, Controlador de domínio (Online) do TJCE – Microsoft Azure Active Directory, Servidores de arquivos (Online) do TJCE – Microsoft OneDrive, Ambiente colaboração (Online) – Microsoft SharePoint, Servidores de arquivos (On-premise) do TJCE – Microsoft File Server, Sistemas de correio eletrônico do TJCE, bem como o provimento dos serviços de instalação e treinamento, com validade de 36 (trinta e seis) meses a partir da contratação, para atender às necessidades do Tribunal de Justiça do Estado do Ceará (TJCE), conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 2795080.14, "vArr": 948000.0, "vCont": 948000.0, "esp": false, "pregoeiro": "Pregoeira Valéria"}, {"num": "05/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada na prestação de serviços comuns de engenharia relacionados aos sistemas de proteção contra incêndio, abrangendo a instalação de EXTINTORES DE INCÊNDIO DO TIPO PQS ABC, a fixação das respectivas sinalizações e a recarga dos equipamentos já existentes, nas edificações sob responsabilidade do Poder Judiciário do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 604582.91, "vArr": 501996.5, "vCont": 501996.5, "esp": false, "pregoeiro": "Pregoeira Dina"}, {"num": "06/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de INSUMOS PARA CONFECÇÃO DE CRACHÁS, a fim de atender as necessidades do Poder Judiciário Cearense, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 56387.86, "vArr": 36439.77, "vCont": 36439.77, "esp": false, "pregoeiro": "Pregoeiro César"}, {"num": "07/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços para fornecimento e instalação de PERSIANAS HORIZONTAIS DE ALUMÍNIO COM LÂMINAS DE 50 MM, a fim de atender as necessidades das unidades judiciárias e administrativas do Poder Judiciário do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 2250838.09, "vArr": 1126362.25, "vCont": 1126362.25, "esp": false, "pregoeiro": "Pregoeira Dina"}, {"num": "08/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando a pretensão de aquisição de MOTORES PARA PORTÕES DESLIZANTES, por meio da compra de kits completos de automação, acompanhados de acessórios e componentes complementares, destinados às unidades do Tribunal de Justiça do Estado do Ceará – TJCE, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "FRACASSADA", "vEst": 97046.1, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "09/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de prestação de SERVIÇOS DE MANUTENÇÃO DE ELEVADORES E PLATAFORMAS DE ACESSIBILIDADE com fornecimento integral de mão de obra, logística, ferramentas, peças, componentes, materiais, insumos e acessórios, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 1074953.88, "vArr": 806209.8, "vCont": 806209.8, "esp": false, "pregoeiro": "Pregoeira Valéria"}, {"num": "10/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada na prestação de SERVIÇOS DE MONITORAMENTO ELETRÔNICO, mediante LOCAÇÃO de SISTEMA DE VIDEOMONITORAMENTO, incluindo FORNECIMENTO, INSTALAÇÃO e MANUTENÇÃO PREVENTIVA e CORRETIVA, pelo período de 60 (SESSENTA) MESES, destinados a atender 238 PRÉDIOS do Poder Judiciário Cearense.", "status": "HOMOLOGADA", "vEst": 18961518.54, "vArr": 9979950.0, "vCont": 9979950.0, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "11/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de NOBREAKS E RÉGUAS DE TOMADAS, destinados à alimentação dos ativos presente nos racks de informática, a fim de atender as necessidades do Poder Judiciário do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "EM ANÁLISE DE DOCUMENTAÇÃO", "vEst": 2154221.65, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "12/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual AQUISIÇÃO DE SUPRIMENTOS destinados ao suporte às atividades administrativas e judiciárias no âmbito do TJCE, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 1261790.34, "vArr": 1181711.61, "vCont": 1181711.61, "esp": false, "pregoeiro": "Pregoeira Valéria"}, {"num": "13/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços para eventual aquisição de  FONES DE OUVIDO COM MICROFONE TIPO HEADSET E WEBCAMS, para atender as unidades administrativas e judiciárias do Tribunal de Justiça do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 3883293.44, "vArr": 1992917.0, "vCont": 1992917.0, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "14/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada para a PRESTAÇÃO DE SERVIÇOS DE OPERAÇÃO, ASSISTÊNCIA TÉCNICA, MANUTENÇÃO PREVENTIVA E CORRETIVA DOS SISTEMAS DE CLIMATIZAÇÃO E RENOVAÇÃO DE AR POR EXPANSÃO INDIRETA E POR EXPANSÃO DIRETA COM FLUXO DE REFRIGERANTE VARIÁVEL (VRF) DA SEDE JUDICIÁRIA, com fornecimento integral de mão de obra especializada, logística, ferramentas, materiais, insumos, peças, componentes e acessórios necessários à execução regular dos serviços, prevendo-se, de forma excepcional, o fornecimento de peças e componentes sob demanda, mediante ressarcimento autorizado pelo TJCE, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "HOMOLOGADA", "vEst": 3716102.52, "vArr": 3039997.39, "vCont": 3039997.39, "esp": false, "pregoeiro": "Pregoeira Dina"}, {"num": "15/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de Pessoa Jurídica para a Prestação de Serviços Contínuos na área de recepção e atendimento, com Regime de Dedicação Exclusiva de Mão de Obra (DEMO), no período de 24 (vinte e quatro) meses.", "status": "AGUARDANDO PRAZO PARA ANÁLISE DE RECURSO", "vEst": 197666262.72, "vArr": 166309002.0, "vCont": 166309002.0, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "16/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada na prestação de SERVIÇOS DE LOCAÇÃO sob demanda de VEÍCULOS TIPO PASSEIO, SEDAN MODELO EXECUTIVO, ÔNIBUS, MICRO-ÔNIBUS e VAN DE PASSAGEIROS, pelo período de 24 (VINTE E QUATRO) MESES, para a realização dos eventos institucionais promovidos pelo Tribunal de Justiça do Estado do Ceará.", "status": "DECLARADO VENCEDOR", "vEst": 10227820.0, "vArr": 9875233.2, "vCont": 9875233.2, "esp": false, "pregoeiro": "Pregoeira Dina"}, {"num": "17/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual e futura AQUISIÇÃO DE MATERIAIS, tais como BRINDES INSTITUCIONAIS, MATERIAIS GRÁFICOS, ITENS DE PREMIAÇÃO e CAMISAS, com vistas à realização dos eventos institucionais promovidos pelo Tribunal de Justiça do Estado do Ceará na Capital, Região Metropolitana e Interior do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "EM ANÁLISE DE DOCUMENTAÇÃO", "vEst": 7150624.5, "vArr": 3094565.49, "vCont": 3094565.49, "esp": false, "pregoeiro": "Pregoeira Valéria"}, {"num": "18/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada para a prestação de SERVIÇOS DE BUFFET POR DEMANDA, compreendendo o FORNECIMENTO, PREPARO, TRANSPORTE, MONTAGEM, ATENDIMENTO e DESMONTAGEM de COFFEE BREAKS (tipos A e B), COQUETÉIS e ALMOÇO/JANTARES, destinados ao atendimento dos eventos institucionais promovidos ou apoiados pelo Tribunal de Justiça do Estado do Ceará, tanto na CAPITAL quanto no INTERIOR DO ESTADO DO CEARÁ, pelo prazo de 18 (DEZOITO) MESES", "status": "EM ANÁLISE DE DOCUMENTAÇÃO", "vEst": 4189278.3, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "19/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de empresa especializada na prestação de SERVIÇOS DE ORGANIZAÇÃO DE EVENTOS, compreendendo o PLANEJAMENTO OPERACIONAL, COORDENAÇÃO, EXECUÇÃO, ACOMPANHAMENTO, APOIO LOGÍSTICO, MONTAGEM e DESMONTAGEM DE ESTRUTURAS, FORNECIMENTO DE INFRAESTRUTURA e disponibilização de MÃO DE OBRA ESPECIALIZADA, a serem executados SOB DEMANDA, pelo período de 24 (VINTE E QUATRO) MESES, visando atender às necessidades do Tribunal de Justiça do Estado do Ceará.", "status": "HOMOLOGADA", "vEst": 32314007.28, "vArr": 15978000.0, "vCont": 15978000.0, "esp": false, "pregoeiro": "Pregoeiro Lima Verde"}, {"num": "20/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de AÇÚCAR, ADOÇANTE, CAFÉ E CHÁS, a fim de atender as necessidades do Poder Judiciário Cearense, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "AGUARDANDO ABERTURA", "vEst": 2103213.5, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "21/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual e futura AQUISIÇÃO e MONTAGEM de MOBILIÁRIOS CORPORATIVOS, a fim de atender as necessidades do Tribunal de Justiça do Estado do Ceará, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "SUSPENSA", "vEst": 59454779.11, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "23/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de ÁGUA MINERAL E RESSARCIMENTO DE VASILHAMES (GARRAFÕES DE 20 LITROS) FORNECIDOS EM REGIME DE COMODATO, a fim de atender as necessidades do Poder Judiciário Cearense, nos termos e quantidades adiante detalhados.", "status": "HOMOLOGADA", "vEst": 548518.9, "vArr": 398300.76, "vCont": 398300.76, "esp": false, "pregoeiro": "Pregoeira Dina"}, {"num": "25/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de prestação de serviços de planejamento, produção e execução da 3ª Edição da Caminhada/Corrida de Rua do TJCE para os(as) servidores(as) e magistrados(as) de todas as unidades do Tribunal de Justiça do Estado do Ceará.", "status": "AGUARDANDO ABERTURA", "vEst": 406140.0, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "26/2026", "modalidade": "Pregão Eletrônico", "desc": "Registro de preços visando eventual aquisição de GÁS LIQUEFEITO DE PETRÓLEO (GLP) em botijão retornável de 13 kg e 45 kg, a fim de atender às necessidades de consumo da Creche Escola do Poder Judiciário e da Escola Superior da Magistratura – ESMEC, conforme especificações, quantitativos e exigências estabelecidas no edital e seus anexos.", "status": "EM ANÁLISE DE DOCUMENTAÇÃO", "vEst": 12518.64, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}, {"num": "27/2026", "modalidade": "Pregão Eletrônico", "desc": "Contratação de prestação de serviços continuados de COLETA, TRANSPORTE, TRATAMENTO E DESTINAÇÃO FINAL AMBIENTALMENTE ADEQUADA DE RESÍDUOS, abrangendo resíduos sólidos gerais, resíduos de construção civil – RCC não segregados, resíduos de serviços de saúde, bem como coleta, transporte, descontaminação e destinação final de lâmpadas fluorescentes e LED, sem dedicação exclusiva de mão de obra (DEMO), a serem executados nas dependências do Fórum Clóvis Beviláqua e Sede Judiciária, conforme especificações, quantitativos e exigências estabelecidas neste edital e seus anexos.", "status": "AGUARDANDO ABERTURA", "vEst": 273647.52, "vArr": 0.0, "vCont": 0.0, "esp": false, "pregoeiro": "Pregoeiro(a)"}];
+
+const STATUS_COLORS = {
+  'HOMOLOGADA': {c:'#1E8E5A', bg:'#E4F5EC'},
+  'EM ANÁLISE DE DOCUMENTAÇÃO': {c:'#2C5AA0', bg:'#E8EFFA'},
+  'AGUARDANDO ABERTURA': {c:'#6A4C93', bg:'#EFE9F6'},
+  'FRACASSADA': {c:'#C0392B', bg:'#FBE7E4'},
+  'AGUARDANDO PRAZO PARA ANÁLISE DE RECURSO': {c:'#B7791F', bg:'#FBF0DC'},
+  'DECLARADO VENCEDOR': {c:'#0E7C86', bg:'#DFF3F4'},
+  'SUSPENSA': {c:'#6B7280', bg:'#EEF0F3'}
+};
+function statusColor(s){ return STATUS_COLORS[s] || {c:'#6B7280', bg:'#EEF0F3'}; }
+
+function brl(v){
+  return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function brlShort(v){
+  if (v >= 1e6) return 'R$ ' + (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' M';
+  if (v >= 1e3) return 'R$ ' + (v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0}) + ' mil';
+  return brl(v);
+}
+
+// ---------- KPIs ----------
+const total = DATA.length;
+const vEstTotal = DATA.reduce((a,d)=>a+d.vEst,0);
+const vContTotal = DATA.reduce((a,d)=>a+d.vCont,0);
+const homolog = DATA.filter(d=>d.status==='HOMOLOGADA');
+const vEstHomolog = homolog.reduce((a,d)=>a+d.vEst,0);
+const vContHomolog = homolog.reduce((a,d)=>a+d.vCont,0);
+const economia = vEstHomolog>0 ? (1 - vContHomolog/vEstHomolog)*100 : 0;
+const espCount = DATA.filter(d=>d.esp).length;
+
+const kpis = [
+  {label:'Total de Licitações', value: total, sub: `${espCount} iniciadas em 2025, encerradas em 2026`, accent:true},
+  {label:'Valor Total Estimado', value: brlShort(vEstTotal), sub: brl(vEstTotal)},
+  {label:'Valor Total Contratado', value: brlShort(vContTotal), sub: brl(vContTotal)},
+  {label:'Economia (Homologadas)', value: economia.toFixed(1).replace('.',',') + '%', sub: `${homolog.length} processos homologados`},
+];
+document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+  <div class="kpi ${k.accent?'accent':''}">
+    <div class="label">${k.label}</div>
+    <div class="value">${k.value}</div>
+    <div class="sub">${k.sub}</div>
+  </div>
+`).join('');
+
+// ---------- Status donut (SVG) ----------
+function buildStatusChart(){
+  const counts = {};
+  DATA.forEach(d => counts[d.status] = (counts[d.status]||0) + 1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const R = 70, CX = 100, CY = 100, STROKE = 34;
+  const circumference = 2 * Math.PI * R;
+  let offset = 0;
+  let paths = '';
+  entries.forEach(([status,count]) => {
+    const frac = count / total;
+    const len = frac * circumference;
+    const col = statusColor(status).c;
+    paths += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${col}" stroke-width="${STROKE}"
+      stroke-dasharray="${len} ${circumference-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${CX} ${CY})"/>`;
+    offset += len;
+  });
+  const svg = `<svg viewBox="0 0 200 200" width="220" height="220" style="display:block;margin:0 auto;">
+    ${paths}
+    <circle cx="${CX}" cy="${CY}" r="${R-STROKE/2-2}" fill="#fff"/>
+    <text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="26" font-weight="800" fill="#1F3864">${total}</text>
+    <text x="${CX}" y="${CY+16}" text-anchor="middle" font-size="11" fill="#64748B">processos</text>
+  </svg>`;
+  document.getElementById('statusChart').innerHTML = svg;
+
+  document.getElementById('statusLegend').innerHTML = entries.map(([status,count]) => `
+    <span><span class="dot" style="background:${statusColor(status).c}"></span>${status} (${count})</span>
+  `).join('');
+}
+buildStatusChart();
+
+// ---------- Modalidade bar chart (SVG) ----------
+function buildModalChart(){
+  const counts = {};
+  DATA.forEach(d => counts[d.modalidade] = (counts[d.modalidade]||0) + 1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(...entries.map(e=>e[1]));
+  const barH = 34, gap = 14, leftW = 190, chartW = 300;
+  const height = entries.length * (barH+gap);
+  const colors = ['#1F3864','#2C5AA0','#C89520','#6A4C93','#1E8E5A'];
+  let rows = '';
+  entries.forEach(([name,count],i) => {
+    const y = i*(barH+gap);
+    const w = (count/max) * chartW;
+    rows += `
+      <text x="0" y="${y+barH/2-4}" font-size="12.5" fill="#374151">${name}</text>
+      <rect x="0" y="${y+barH-16}" width="${chartW}" height="16" rx="4" fill="#EEF0F3"/>
+      <rect x="0" y="${y+barH-16}" width="${w}" height="16" rx="4" fill="${colors[i%colors.length]}"/>
+      <text x="${chartW+10}" y="${y+barH-4}" font-size="13" font-weight="700" fill="#1F3864">${count}</text>
+    `;
+  });
+  const svg = `<svg viewBox="0 0 ${leftW+chartW+60} ${height+10}" width="100%" height="${height+10}">
+    <g transform="translate(0,0)">${rows}</g>
+  </svg>`;
+  document.getElementById('modalChart').innerHTML = svg;
+}
+buildModalChart();
+
+// ---------- Pregoeiro bar chart ----------
+function buildPregoeiroChart(){
+  const counts = {};
+  DATA.filter(d=>d.pregoeiro).forEach(d => counts[d.pregoeiro] = (counts[d.pregoeiro]||0) + 1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(...entries.map(e=>e[1]));
+  const barH = 30, gap = 12, chartW = 340;
+  const height = entries.length * (barH+gap);
+  const colors = ['#1F3864','#2C5AA0','#C89520','#6A4C93','#1E8E5A','#0E7C86','#B7791F'];
+  let rows = '';
+  entries.forEach(([name,count],i) => {
+    const y = i*(barH+gap);
+    const w = (count/max) * chartW;
+    const isUnknown = name === 'Pregoeiro(a)';
+    rows += `
+      <text x="0" y="${y+barH/2-4}" font-size="12.5" fill="${isUnknown?'#94A3B8':'#374151'}">${name}${isUnknown?' (não identificado)':''}</text>
+      <rect x="0" y="${y+barH-16}" width="${chartW}" height="16" rx="4" fill="#EEF0F3"/>
+      <rect x="0" y="${y+barH-16}" width="${w}" height="16" rx="4" fill="${isUnknown?'#CBD5E1':colors[i%colors.length]}"/>
+      <text x="${chartW+10}" y="${y+barH-4}" font-size="13" font-weight="700" fill="#1F3864">${count}</text>
+    `;
+  });
+  const svg = `<svg viewBox="0 0 ${chartW+220} ${height+10}" width="100%" height="${height+10}">
+    <g transform="translate(190,0)">${rows}</g>
+  </svg>`;
+  document.getElementById('pregoeiroChart').innerHTML = svg;
+}
+buildPregoeiroChart();
+
+// ---------- Estimado x Contratado bar chart (top 12) ----------
+function buildBarChart(){
+  const sorted = [...DATA].sort((a,b)=>b.vEst-a.vEst).slice(0,12);
+  const max = Math.max(...sorted.map(d=>d.vEst));
+  const rowH = 46, chartW = 620, labelW = 90, valW = 140;
+  const totalW = labelW + chartW + valW + 20;
+  const height = sorted.length * rowH + 20;
+  let rows = '';
+  sorted.forEach((d,i) => {
+    const y = i*rowH + 10;
+    const wEst = (d.vEst/max) * chartW;
+    const wCont = (d.vCont/max) * chartW;
+    rows += `
+      <text x="0" y="${y+10}" font-size="12.5" font-weight="700" fill="#1F3864">${d.num}</text>
+      <rect x="${labelW}" y="${y}" width="${chartW}" height="10" rx="3" fill="#EEF0F3"/>
+      <rect x="${labelW}" y="${y}" width="${wEst}" height="10" rx="3" fill="#C7D3E8"/>
+      <rect x="${labelW}" y="${y+14}" width="${wCont}" height="10" rx="3" fill="#1F3864"/>
+      <text x="${labelW+chartW+10}" y="${y+9}" font-size="11" fill="#64748B">${brlShort(d.vEst)}</text>
+      <text x="${labelW+chartW+10}" y="${y+23}" font-size="11" font-weight="700" fill="#1F3864">${brlShort(d.vCont)}</text>
+    `;
+  });
+  const svg = `<div style="display:flex;gap:16px;font-size:.78rem;color:#64748B;margin-bottom:10px;">
+      <span><span class="dot" style="background:#C7D3E8;display:inline-block;width:10px;height:10px;border-radius:3px;"></span> Valor Estimado</span>
+      <span><span class="dot" style="background:#1F3864;display:inline-block;width:10px;height:10px;border-radius:3px;"></span> Valor Contratado</span>
+    </div>
+    <svg viewBox="0 0 ${totalW} ${height}" width="100%" height="${height}">${rows}</svg>`;
+  document.getElementById('barChart').innerHTML = svg;
+}
+buildBarChart();
+
+// ---------- Table ----------
+const statusSel = document.getElementById('statusFilter');
+const modalSel = document.getElementById('modalFilter');
+const pregoeiroSel = document.getElementById('pregoeiroFilter');
+[...new Set(DATA.map(d=>d.status))].forEach(s => {
+  const o = document.createElement('option'); o.value = s; o.textContent = s;
+  statusSel.appendChild(o);
+});
+[...new Set(DATA.map(d=>d.modalidade))].forEach(m => {
+  const o = document.createElement('option'); o.value = m; o.textContent = m;
+  modalSel.appendChild(o);
+});
+[...new Set(DATA.filter(d=>d.pregoeiro).map(d=>d.pregoeiro))].sort().forEach(p => {
+  const o = document.createElement('option'); o.value = p; o.textContent = p;
+  pregoeiroSel.appendChild(o);
+});
+
+function renderTable(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const st = statusSel.value;
+  const md = modalSel.value;
+  const pg = pregoeiroSel.value;
+  const rows = DATA.filter(d => {
+    if (st && d.status !== st) return false;
+    if (md && d.modalidade !== md) return false;
+    if (pg && d.pregoeiro !== pg) return false;
+    if (q && !(d.num.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.modalidade.toLowerCase().includes(q) || (d.pregoeiro||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById('countBadge').textContent = `${rows.length} de ${DATA.length} processos`;
+  document.getElementById('tableBody').innerHTML = rows.map(d => {
+    const col = statusColor(d.status);
+    return `<tr>
+      <td class="num-cell">${d.num}${d.esp ? '<span class="esp-tag">2025→26</span>' : ''}</td>
+      <td>${d.modalidade}</td>
+      <td>${d.pregoeiro || '—'}</td>
+      <td class="desc-cell">${d.desc}</td>
+      <td><span class="pill" style="color:${col.c};background:${col.bg};">${d.status}</span></td>
+      <td class="money-cell">${brl(d.vEst)}</td>
+      <td class="money-cell">${brl(d.vCont)}</td>
+    </tr>`;
+  }).join('');
+}
+document.getElementById('searchInput').addEventListener('input', renderTable);
+statusSel.addEventListener('change', renderTable);
+modalSel.addEventListener('change', renderTable);
+renderTable();
+</script>
+
+</body>
+</html>
